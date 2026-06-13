@@ -1,15 +1,9 @@
 import HeroSection from '@/components/HeroSection';
-import FeaturedProjects from '@/components/FeaturedProjects';
-import SkillsSection from '@/components/SkillsSection';
-import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
   return (
-    <main>
+    <main style={{ overflow: 'hidden' }}>
       <HeroSection />
-      <FeaturedProjects />
-      <SkillsSection />
-      <ContactSection />
     </main>
   );
 }

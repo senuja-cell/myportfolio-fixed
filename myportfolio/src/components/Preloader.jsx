@@ -20,21 +20,24 @@ export default function Preloader({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center"
-          style={{ backgroundColor: '#ffffff' }}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 9999,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'radial-gradient(ellipse at 60% 40%, #1e1510 0%, #110d08 50%, #080604 100%)',
+          }}
         >
-          <div className="relative flex items-center justify-center w-36 h-36">
+          <div style={{ position: 'relative', width: '9rem', height: '9rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
 
-            {/* #FCE6BB thick circle draws 1 full round */}
+            {/* Amber arc */}
             <svg
-              className="absolute inset-0 w-full h-full -rotate-90"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', transform: 'rotate(-90deg)' }}
               viewBox="0 0 144 144"
             >
               <motion.circle
                 cx="72" cy="72" r={radius}
                 fill="none"
                 stroke="#FCE6BB"
-                strokeWidth="8"
+                strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
                 initial={{ strokeDashoffset: circumference }}
@@ -43,19 +46,23 @@ export default function Preloader({ onComplete }) {
               />
             </svg>
 
-            {/* SR Logo: black circle + white SR */}
+            {/* Logo image */}
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.1, ease: 'easeOut' }}
-              className="w-20 h-20 rounded-full bg-black flex items-center justify-center z-10"
+              style={{
+                width: '5rem', height: '5rem', borderRadius: '50%',
+                overflow: 'hidden', zIndex: 10,
+                border: '1.5px solid rgba(255,185,50,0.30)',
+                boxShadow: '0 0 20px 4px rgba(255,175,30,0.15)',
+              }}
             >
-              <span
-                className="text-white text-xl font-bold select-none tracking-widest"
-                style={{ fontFamily: 'Georgia, serif' }}
-              >
-                SR
-              </span>
+              <img
+                src="/logo.jpeg"
+                alt="SR"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
             </motion.div>
 
           </div>
@@ -63,4 +70,4 @@ export default function Preloader({ onComplete }) {
       )}
     </AnimatePresence>
   );
-}   
+}
