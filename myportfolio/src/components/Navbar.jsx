@@ -13,7 +13,7 @@ export default function Navbar() {
 
         .nav-link {
           font-family: 'Inter', sans-serif;
-          font-size: 0.88rem;
+          font-size: 0.78rem;
           font-weight: 600;
           letter-spacing: 0.09em;
           text-transform: uppercase;
@@ -35,12 +35,14 @@ export default function Navbar() {
         }
         .nav-link:hover { color: rgba(255,215,100,0.95); }
         .nav-link:hover::after { transform: scaleX(1); }
-        .nav-link.active { color: rgba(255,215,100,0.95); }
+        .nav-link.active {
+          color: rgba(255,215,100,0.95);
+        }
         .nav-link.active::after { transform: scaleX(1); }
 
         .nav-pill-btn {
           font-family: 'Inter', sans-serif;
-          font-size: 0.82rem;
+          font-size: 0.72rem;
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
@@ -49,7 +51,7 @@ export default function Navbar() {
           background: rgba(255,185,50,0.07);
           border: 1px solid rgba(255,185,50,0.22);
           border-radius: 30px;
-          padding: 10px 26px;
+          padding: 7px 20px;
           transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.18s, box-shadow 0.18s;
           white-space: nowrap;
         }
@@ -63,7 +65,7 @@ export default function Navbar() {
 
         .nav-icon-btn {
           display: flex; align-items: center; justify-content: center;
-          width: 46px; height: 46px;
+          width: 38px; height: 38px;
           color: rgba(255,200,80,0.70);
           background: rgba(255,185,50,0.07);
           border: 1px solid rgba(255,185,50,0.22);
@@ -81,7 +83,7 @@ export default function Navbar() {
 
         .logo-btn {
           display: flex; align-items: center; justify-content: center;
-          width: 46px; height: 46px; border-radius: 50%;
+          width: 38px; height: 38px; border-radius: 50%;
           overflow: hidden;
           border: 1.5px solid rgba(255,185,50,0.35);
           background: rgba(255,185,50,0.08);
@@ -108,20 +110,20 @@ export default function Navbar() {
 
         {/* Left pill — logo + nav links */}
         <div style={{
-          display: 'flex', alignItems: 'center', gap: '1.8rem',
+          display: 'flex', alignItems: 'center', gap: '1.4rem',
           background: 'rgba(18,14,8,0.80)',
           backdropFilter: 'blur(20px) saturate(1.4)',
           WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
           border: '1px solid rgba(255,185,50,0.16)',
           borderRadius: '40px',
-          padding: '9px 24px 9px 9px',
+          padding: '7px 18px 7px 7px',
           boxShadow: '0 4px 24px rgba(0,0,0,0.45), 0 1px 0 rgba(255,200,80,0.07) inset',
         }}>
           <Link to="/" className="logo-btn">
             <img src="/logo.jpeg" alt="SR Logo" />
           </Link>
 
-          <div style={{ width: '1px', height: '18px', background: 'rgba(255,185,50,0.15)' }} />
+          <div style={{ width: '1px', height: '16px', background: 'rgba(255,185,50,0.15)' }} />
 
           <Link to="/projects" className={`nav-link ${isActive('/projects') ? 'active' : ''}`}>
             Projects
@@ -134,8 +136,17 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Right — CV + Email */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* Right pill — RESUME + Email */}
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: '10px',
+          background: 'rgba(18,14,8,0.80)',
+          backdropFilter: 'blur(20px) saturate(1.4)',
+          WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
+          border: '1px solid rgba(255,185,50,0.16)',
+          borderRadius: '40px',
+          padding: '7px 7px 7px 14px',
+          boxShadow: '0 4px 24px rgba(0,0,0,0.45), 0 1px 0 rgba(255,200,80,0.07) inset',
+        }}>
           <a
             href="/Senuja_Ranmith_CV.pdf"
             target="_blank"
@@ -149,7 +160,7 @@ export default function Navbar() {
             className="nav-icon-btn"
             title="senujaranmith3169@gmail.com"
           >
-            <Mail size={18} />
+            <Mail size={15} />
           </a>
         </div>
 
