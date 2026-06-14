@@ -27,12 +27,16 @@ export default function CustomCursor() {
     const onEnter = () => {
       ring.style.width = '56px';
       ring.style.height = '56px';
+      ring.style.borderColor = 'rgba(255, 200, 80, 0.9)';
+      ring.style.boxShadow = '0 0 12px rgba(200,144,74,0.45), 0 0 28px rgba(200,144,74,0.2)';
       dot.style.opacity = '0';
     };
 
     const onLeave = () => {
       ring.style.width = '40px';
       ring.style.height = '40px';
+      ring.style.borderColor = 'rgba(200, 144, 74, 0.7)';
+      ring.style.boxShadow = '0 0 6px rgba(200,144,74,0.2), 0 0 14px rgba(200,144,74,0.08)';
       dot.style.opacity = '1';
     };
 
@@ -44,38 +48,40 @@ export default function CustomCursor() {
       el.addEventListener('mouseleave', onLeave);
     });
 
-    return () => window.removeEventListener('mousemove', onMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+    };
   }, []);
 
   return (
     <>
-      {/* Small dot */}
+      {/* Amber dot */}
       <div
         ref={dotRef}
         style={{
           position: 'fixed',
           top: 0, left: 0,
           width: '8px', height: '8px',
-          background: '#1a1a1a',
+          background: '#C8904A',
           borderRadius: '50%',
           pointerEvents: 'none',
           zIndex: 9999,
           transition: 'opacity 0.2s',
         }}
       />
-      {/* Ring with subtle aura only */}
+      {/* Amber ring */}
       <div
         ref={ringRef}
         style={{
           position: 'fixed',
           top: 0, left: 0,
           width: '40px', height: '40px',
-          border: '1.5px solid rgba(0,0,0,0.85)',
+          border: '1.5px solid rgba(200, 144, 74, 0.7)',
           borderRadius: '50%',
           pointerEvents: 'none',
           zIndex: 9998,
-          transition: 'width 0.2s, height 0.2s',
-          boxShadow: '0 0 6px rgba(0,0,0,0.25), 0 0 14px rgba(0,0,0,0.1)',
+          transition: 'width 0.2s, height 0.2s, border-color 0.2s, box-shadow 0.2s',
+          boxShadow: '0 0 6px rgba(200,144,74,0.2), 0 0 14px rgba(200,144,74,0.08)',
         }}
       />
     </>
